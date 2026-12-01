@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Sandbox Regulatorio Ñuñoa: propuesta municipal de ambiente experimental para probar productos, servicios y procesos innovadores bajo autorización temporal. Una propuesta para autoridades públicas, empresas e instituciones." />
+<meta name="theme-color" content="#0B5CAB" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sandbox Regulatorio Ñuñoa — Propuesta" />
+<meta property="og:description" content="Primera propuesta de un ambiente regulatorio experimental para Chile. Innovación con seguridad jurídica." />
+<meta property="og:locale" content="es_CL" />
+<meta property="og:url" content="https://patricioovallewood-spec.github.io/nunoa-2027/sandbox/" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sandbox Regulatorio Chile" />
+<meta name="twitter:description" content="Probar lo nuevo, sin romper la regla. Una comuna abierta a probar el futuro." />
+
+<title>Sandbox Regulatorio Ñuñoa — Propuesta</title>
+
+<!-- Fuentes: display Sora + body Inter. font-display: swap implícito en Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Schema.org: GovernmentService (lo más cercano a un sandbox público) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GovernmentService",
+  "name": "Sandbox Regulatorio Chile",
+  "description": "Ambiente regulatorio experimental que permite probar productos, servicios y procesos innovadores bajo autorización temporal en Chile.",
+  "provider": {
+    "@type": "GovernmentOrganization",
+    "name": "[ORGANISMO PROMOTOR]",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CL"
+    }
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Chile"
+  },
+  "inLanguage": "es-CL"
+}
+</script>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+:root {
+  /* Color */
+  --azul-primario: #0B5CAB;
+  --azul-profundo: #06346B;
+  --azul-claro:    #E8F1FB;
+  --blanco:        #FFFFFF;
+  --negro-tinta:   #0F1A2E;
+  --gris-texto:    #4A5568;
+  --gris-suave:    #F4F6FA;
+  --borde:         #D9E2EC;
+  --acento:        #F4B400;
+
+  /* Tipografía */
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Escala modular (1.25 — Mayor Tercera), fluida con clamp() */
+  --fs-300: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --fs-400: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --fs-500: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-600: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-700: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --fs-800: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  --fs-900: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  /* Spacing (base 8) */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2rem;
+  --sp-5: 3rem;
+  --sp-6: 4rem;
+  --sp-7: 6rem;
+  --sp-8: 8rem;
+
+  /* Layout */
+  --container: 1200px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(11,92,171,.06);
+  --shadow-md: 0 8px 24px rgba(11,92,171,.10);
+  --shadow-lg: 0 24px 48px rgba(6,52,107,.18);
+
+  /* Movimiento */
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --dur:  220ms;
+}
+
+/* =========================================================
+   RESET ESENCIAL
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-400);
+  line-height: 1.6;
+  color: var(--negro-tinta);
+  background: var(--blanco);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { max-width: 100%; display: block; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: var(--azul-primario); text-decoration: none; transition: color var(--dur) var(--ease); }
+a:hover { color: var(--azul-profundo); }
+
+/* Foco visible accesible (no se destruye el outline por estética) */
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip link para lectores de pantalla y teclado */
+.skip-link {
+  position: absolute; top: -100px; left: var(--sp-2);
+  background: var(--negro-tinta); color: var(--blanco);
+  padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-sm);
+  z-index: 1000; transition: top var(--dur) var(--ease);
+}
+.skip-link:focus { top: var(--sp-2); color: var(--blanco); }
+
+/* =========================================================
+   LAYOUT BÁSICO
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--sp-3);
+}
+
+/* =========================================================
+   TIPOGRAFÍA DISPLAY
+   ========================================================= */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--negro-tinta);
+  margin: 0 0 var(--sp-3);
+}
+h1 { font-size: var(--fs-900); font-weight: 800; }
+h2 { font-size: var(--fs-800); }
+h3 { font-size: var(--fs-600); }
+h4 { font-size: var(--fs-500); }
+p  { margin: 0 0 var(--sp-2); color: var(--gris-texto); max-width: 70ch; }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: var(--fs-300);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-primario);
+  background: var(--azul-claro);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: var(--sp-3);
+}
+
+/* =========================================================
+   HEADER / NAV
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--borde);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+}
+.brand {
+  display: flex; align-items: center; gap: var(--sp-1);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--negro-tinta);
+  font-size: var(--fs-500);
+  letter-spacing: -0.02em;
+}
+.brand-dot {
+  width: 14px; height: 14px;
+  background: var(--azul-primario);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+.nav-list {
+  display: flex; gap: var(--sp-3);
+  list-style: none; margin: 0; padding: 0;
+}
+.nav-list a {
+  color: var(--negro-tinta);
+  font-weight: 500;
+  font-size: var(--fs-400);
+  padding: 6px 0;
+  position: relative;
+}
+.nav-list a::after {
+  content: ''; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: var(--azul-primario);
+  transition: width var(--dur) var(--ease);
+}
+.nav-list a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--azul-primario);
+  color: var(--blanco);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.nav-cta:hover { background: var(--azul-profundo); color: var(--blanco); transform: translateY(-1px); }
+
+/* Botón menú móvil */
+.menu-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  align-items: center; justify-content: center;
+}
+.menu-toggle span {
+  width: 22px; height: 2px; background: var(--negro-tinta);
+  position: relative;
+}
+.menu-toggle span::before, .menu-toggle span::after {
+  content: ''; position: absolute; left: 0; width: 22px; height: 2px; background: var(--negro-tinta);
+  transition: transform var(--dur) var(--ease);
+}
+.menu-toggle span::before { top: -7px; }
+.menu-toggle span::after  { top: 7px; }
+
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-list, .nav-cta { display: none; }
+  .nav-list.is-open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--blanco);
+    padding: var(--sp-3);
+    border-bottom: 1px solid var(--borde);
+    box-shadow: var(--shadow-md);
+    gap: var(--sp-2);
+  }
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--sp-7) 0 var(--sp-8);
+  background: linear-gradient(160deg, #06346B 0%, #0B5CAB 55%, #1976D2 100%);
+  color: var(--blanco);
+  isolation: isolate;
+}
+/* Patrón geométrico sutil de fondo (SVG inline en CSS) */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><path d='M0 30h60M30 0v60' stroke='%23ffffff' stroke-width='0.5' opacity='0.08'/></svg>");
+  pointer-events: none;
+  z-index: -1;
+}
+/* "Bloque" decorativo flotante derecha (la "caja" del sandbox) */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; right: -120px;
+  width: 480px; height: 480px;
+  background: linear-gradient(135deg, rgba(244,180,0,.18), rgba(244,180,0,0));
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius-lg);
+  transform: translateY(-50%) rotate(8deg);
+  z-index: -1;
+  animation: float 8s var(--ease) infinite alternate;
+}
+@keyframes float {
+  from { transform: translateY(-50%) rotate(8deg) translateY(0); }
+  to   { transform: translateY(-50%) rotate(8deg) translateY(-20px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::after { animation: none; }
+}
+
+.hero h1 {
+  color: var(--blanco);
+  max-width: 18ch;
+}
+.hero h1 .accent {
+  background: linear-gradient(120deg, var(--acento), #FFD86B);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p.lead {
+  color: rgba(255,255,255,.85);
+  font-size: var(--fs-500);
+  max-width: 56ch;
+  margin-bottom: var(--sp-4);
+}
+.hero-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--sp-1);
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-400);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.btn-primary {
+  background: var(--acento); color: var(--negro-tinta);
+}
+.btn-primary:hover {
+  background: #FFD040; color: var(--negro-tinta);
+  transform: translateY(-2px); box-shadow: var(--shadow-md);
+}
+.btn-ghost {
+  background: transparent; color: var(--blanco);
+  border: 1px solid rgba(255,255,255,.4);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.1); color: var(--blanco); }
+
+.hero-meta {
+  display: flex; gap: var(--sp-4); flex-wrap: wrap;
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+.hero-meta div { color: rgba(255,255,255,.75); font-size: var(--fs-300); }
+.hero-meta strong { display: block; color: var(--blanco); font-size: var(--fs-500); font-family: var(--font-display); }
+
+/* =========================================================
+   SECCIONES GENERALES
+   ========================================================= */
+section { padding: var(--sp-7) 0; }
+section.alt { background: var(--gris-suave); }
+.section-head { max-width: 720px; margin-bottom: var(--sp-5); }
+
+/* =========================================================
+   GRID DE BENEFICIOS (números grandes — clonado del original)
+   ========================================================= */
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-3);
+}
+.beneficio {
+  padding: var(--sp-4);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-lg);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.beneficio:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--azul-primario);
+}
+.beneficio .num {
+  font-family: var(--font-display);
+  font-size: var(--fs-800);
+  font-weight: 800;
+  color: var(--azul-primario);
+  line-height: 1;
+  margin-bottom: var(--sp-2);
+  display: block;
+  letter-spacing: -0.04em;
+}
+.beneficio h3 { font-size: var(--fs-500); margin-bottom: var(--sp-1); }
+.beneficio p { margin: 0; }
+
+/* =========================================================
+   CÓMO FUNCIONA (timeline 4 pasos)
+   ========================================================= */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-3);
+  position: relative;
+}
+.paso {
+  background: var(--blanco);
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  border-top: 4px solid var(--azul-primario);
+  position: relative;
+}
+.paso .step {
+  position: absolute;
+  top: -18px; left: var(--sp-3);
+  width: 36px; height: 36px;
+  background: var(--azul-primario);
+  color: var(--blanco);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.paso h3 { font-size: var(--fs-500); margin-top: var(--sp-2); }
+
+/* =========================================================
+   PARTICIPANTES (grid de tipos)
+   ========================================================= */
+.participantes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-2);
+}
+.participante {
+  display: flex; align-items: flex-start; gap: var(--sp-2);
+  padding: var(--sp-3);
+  background: var(--azul-claro);
+  border-radius: var(--radius-md);
+}
+.participante .icon {
+  width: 40px; height: 40px;
+  background: var(--azul-primario);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blanco);
+  flex-shrink: 0;
+  font-family: var(--font-display); font-weight: 700;
+}
+.participante h4 { margin: 0 0 4px; font-size: var(--fs-400); }
+.participante p { margin: 0; font-size: var(--fs-300); }
+
+/* =========================================================
+   EJEMPLOS (proyectos elegibles)
+   ========================================================= */
+.ejemplos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-2);
+}
+.ejemplo {
+  padding: var(--sp-3);
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  border-radius: var(--radius-md);
+  transition: transform var(--dur) var(--ease);
+}
+.ejemplo:hover { transform: translateX(4px); }
+.ejemplo h4 { margin: 0 0 var(--sp-1); font-size: var(--fs-400); }
+.ejemplo p { margin: 0; font-size: var(--fs-300); }
+
+/* =========================================================
+   FAQ (acordeón nativo con <details>)
+   ========================================================= */
+.faq { display: flex; flex-direction: column; gap: var(--sp-1); }
+.faq details {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-md);
+  padding: var(--sp-2) var(--sp-3);
+  transition: border-color var(--dur) var(--ease);
+}
+.faq details[open] { border-color: var(--azul-primario); }
+.faq summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-400);
+  list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--sp-2);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: '+';
+  font-size: var(--fs-600);
+  color: var(--azul-primario);
+  transition: transform var(--dur) var(--ease);
+  line-height: 1;
+}
+.faq details[open] summary::after { content: '−'; }
+.faq details > p { margin-top: var(--sp-2); }
+
+/* =========================================================
+   CTA FINAL
+   ========================================================= */
+.cta-final {
+  background: var(--negro-tinta);
+  color: var(--blanco);
+  text-align: center;
+  padding: var(--sp-7) 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(11,92,171,.4) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-final h2 { color: var(--blanco); position: relative; }
+.cta-final p { color: rgba(255,255,255,.75); margin-inline: auto; margin-bottom: var(--sp-3); position: relative; }
+.cta-final .btn-primary { position: relative; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background: var(--azul-profundo);
+  color: rgba(255,255,255,.8);
+  padding: var(--sp-5) 0 var(--sp-3);
+  font-size: var(--fs-300);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.site-footer h5 {
+  color: var(--blanco);
+  font-family: var(--font-display); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  font-size: var(--fs-300);
+  margin: 0 0 var(--sp-2);
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: var(--sp-1); }
+.site-footer a { color: rgba(255,255,255,.8); }
+.site-footer a:hover { color: var(--blanco); }
+.footer-bottom {
+  padding-top: var(--sp-3);
+  border-top: 1px solid rgba(255,255,255,.15);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-2);
+}
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+}
+
+/* =========================================================
+   ANIMACIONES SUTILES DE ENTRADA
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<style>.portfolio-back{position:fixed;z-index:9999;right:18px;bottom:18px;background:#093b79;color:#fff!important;border:2px solid #fff;border-radius:99px;padding:13px 19px;font:700 13px Inter,Arial,sans-serif;box-shadow:0 8px 25px #001c3d40;text-decoration:none!important}</style></head>
+
+<body><a class="portfolio-back" href="../" aria-label="Volver a Ñuñoa 2027">← Ñuñoa 2027 · Proyectos</a>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="Sandbox Regulatorio Ñuñoa, inicio">
+      <span class="brand-dot" aria-hidden="true"></span>
+      Sandbox<span style="color:var(--azul-primario)"> Ñuñoa</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#que-es">Qué es</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#participantes">Quiénes participan</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <a class="nav-cta" href="#contacto">Postular interés</a>
+
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-list">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow" style="background:rgba(255,255,255,.12); color:#fff;">Proyecto Ñuñoa · 2027</span>
+    <h1>Probar lo nuevo, <span class="accent">sin romper</span> la regla.</h1>
+    <p class="lead">
+      Una propuesta para impulsar un <strong style="color:#fff;">Sandbox Regulatorio en Ñuñoa</strong>:
+      un ambiente experimental que permite a empresas e instituciones públicas probar productos,
+      servicios y procesos innovadores bajo autorización temporal y supervisada.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#que-es">Conocer la propuesta</a>
+      <a class="btn btn-ghost" href="#contacto">Sumarse al diálogo</a>
+    </div>
+
+    <div class="hero-meta" role="list">
+      <div role="listitem">
+        <strong>+40</strong>
+        países con sandbox regulatorios activos
+      </div>
+      <div role="listitem">
+        <strong>Ñuñoa</strong>
+        comuna abierta a probar el futuro
+      </div>
+      <div role="listitem">
+        <strong>2027</strong>
+        horizonte de trabajo
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:25px 20px;background:#e8f1fb;text-align:center"><div style="max-width:1000px;margin:auto"><strong>UNA COMUNA ABIERTA A PROBAR EL FUTURO.</strong><p style="margin:8px auto 0;max-width:800px">Esta versión adapta la propuesta de sandbox al contexto municipal de Ñuñoa. Su implementación exige determinar competencias de las autoridades involucradas, marco legal aplicable y permisos necesarios; no habilita excepciones normativas por sí sola.</p></div></section><!-- ============================ QUÉ ES ============================ -->
+<section id="que-es">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">¿Qué es?</span>
+      <h2>Un espacio acotado para innovar con seguridad jurídica.</h2>
+      <p>
+        Un sandbox regulatorio es un ambiente experimental, definido por la autoridad pública,
+        donde empresas, organismos del Estado y centros de investigación pueden probar con usuarios
+        reales productos o servicios que <strong>no encajan en la regulación vigente</strong>, bajo
+        condiciones controladas, plazo definido y supervisión activa.
+      </p>
+      <p>
+        El objetivo no es eludir la norma, sino <strong>generar evidencia</strong> que permita al
+        regulador modernizar el marco legal con datos reales en lugar de hacerlo en abstracto.
+        Es una herramienta de política pública madura, ya implementada en Reino Unido, Singapur,
+        Brasil, Colombia, México y la Unión Europea.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BENEFICIOS ============================ -->
+<section class="alt" id="beneficios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">¿Qué ventajas tiene?</span>
+      <h2>Tres beneficios que Chile no puede seguir postergando.</h2>
+    </div>
+
+    <div class="beneficios">
+      <article class="beneficio reveal">
+        <span class="num">01</span>
+        <h3>Reduce costos y tiempos</h3>
+        <p>Acelera la entrada al mercado de soluciones innovadoras evitando vacíos
+        regulatorios que hoy bloquean o ralentizan proyectos durante años.</p>
+      </article>
+
+      <article class="beneficio reveal">
+        <span class="num">02</span>
+        <h3>Atrae inversión</h3>
+        <p>Mayor seguridad jurídica facilita el financiamiento de proyectos innovadores
+        y posiciona a Chile como destino de innovación regional.</p>
+      </article>
+
+      <article class="beneficio reveal">
+        <span class="num">03</span>
+        <h3>Mejora la política pública</h3>
+        <p>Los datos generados durante los pilotos permiten al Estado diseñar
+        regulación basada en evidencia real, no en conjeturas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PARTICIPANTES ============================ -->
+<section id="participantes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">¿Quiénes pueden participar?</span>
+      <h2>Una conversación entre cuatro actores.</h2>
+      <p>El sandbox no es exclusivo del sector privado. Su valor está en sentar
+      en la misma mesa a quienes regulan, a quienes innovan y a quienes investigan.</p>
+    </div>
+
+    <div class="participantes">
+      <div class="participante reveal">
+        <div class="icon" aria-hidden="true">A</div>
+        <div>
+          <h4>Autoridades públicas</h4>
+          <p>Ministerios, superintendencias, municipios y organismos reguladores que quieran
+          modernizar su marco normativo con evidencia.</p>
+        </div>
+      </div>
+
+      <div class="participante reveal">
+        <div class="icon" aria-hidden="true">E</div>
+        <div>
+          <h4>Empresas</h4>
+          <p>Startups, pymes y grandes empresas con productos o servicios innovadores
+          que enfrentan barreras regulatorias.</p>
+        </div>
+      </div>
+
+      <div class="participante reveal">
+        <div class="icon" aria-hidden="true">I</div>
+        <div>
+          <h4>Instituciones públicas</h4>
+          <p>Servicios del Estado, empresas públicas y gobiernos regionales que necesiten
+          experimentar con nuevas formas de prestar servicios.</p>
+        </div>
+      </div>
+
+      <div class="participante reveal">
+        <div class="icon" aria-hidden="true">U</div>
+        <div>
+          <h4>Universidades y centros</h4>
+          <p>Centros de investigación, universidades y think tanks que aporten evaluación
+          independiente y rigor metodológico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CÓMO FUNCIONA ============================ -->
+<section class="alt" id="como-funciona">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">¿Cómo funciona?</span>
+      <h2>Cuatro etapas, ciclos abiertos.</h2>
+      <p>Cada ciclo del sandbox tiene una convocatoria pública con criterios claros,
+      plazos definidos y resultados publicados de forma transparente.</p>
+    </div>
+
+    <div class="pasos">
+      <article class="paso reveal">
+        <span class="step">1</span>
+        <h3>Postulación</h3>
+        <p>El proponente presenta su proyecto, identifica la barrera regulatoria
+        y propone el diseño del piloto.</p>
+      </article>
+
+      <article class="paso reveal">
+        <span class="step">2</span>
+        <h3>Selección</h3>
+        <p>Un comité técnico evalúa elegibilidad, riesgo, beneficio público potencial
+        y capacidad de generar aprendizaje regulatorio.</p>
+      </article>
+
+      <article class="paso reveal">
+        <span class="step">3</span>
+        <h3>Experimentación</h3>
+        <p>El piloto opera bajo autorización temporal, con monitoreo continuo,
+        salvaguardas para usuarios y reportes periódicos.</p>
+      </article>
+
+      <article class="paso reveal">
+        <span class="step">4</span>
+        <h3>Aprendizaje</h3>
+        <p>Los resultados se publican y alimentan recomendaciones concretas
+        para ajustar el marco regulatorio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EJEMPLOS ============================ -->
+<section id="ejemplos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ejemplos de aplicación</span>
+      <h2>¿Qué tipo de proyectos podrían entrar?</h2>
+      <p>Casos hipotéticos pertinentes al contexto chileno. La lista definitiva
+      dependerá del marco que se acuerde con los reguladores sectoriales.</p>
+    </div>
+
+    <div class="ejemplos">
+      <article class="ejemplo reveal">
+        <h4>Movilidad inteligente</h4>
+        <p>Pilotos de vehículos autónomos, micromovilidad eléctrica o sistemas de pago integrados.</p>
+      </article>
+      <article class="ejemplo reveal">
+        <h4>Fintech e inclusión financiera</h4>
+        <p>Modelos de crédito alternativo, activos digitales o servicios financieros para no bancarizados.</p>
+      </article>
+      <article class="ejemplo reveal">
+        <h4>Salud digital</h4>
+        <p>Telemedicina avanzada, dispositivos diagnósticos con IA, gestión de datos clínicos.</p>
+      </article>
+      <article class="ejemplo reveal">
+        <h4>Energía y sostenibilidad</h4>
+        <p>Generación distribuida, comunidades energéticas, soluciones de hidrógeno verde.</p>
+      </article>
+      <article class="ejemplo reveal">
+        <h4>GovTech</h4>
+        <p>Digitalización de trámites, identidad digital, automatización de servicios públicos.</p>
+      </article>
+      <article class="ejemplo reveal">
+        <h4>Smart cities</h4>
+        <p>Drones para fiscalización, sensorización urbana, gestión inteligente del espacio público.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="alt" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que más se pregunta sobre sandbox regulatorios.</h2>
+    </div>
+
+    <div class="faq reveal">
+      <details>
+        <summary>¿Un sandbox significa desregular?</summary>
+        <p>No. Significa crear un espacio acotado, supervisado y temporal para experimentar.
+        La regulación general sigue plenamente vigente fuera del sandbox. La idea es justamente
+        proteger a usuarios mientras se aprende.</p>
+      </details>
+
+      <details>
+        <summary>¿Quién supervisa los pilotos?</summary>
+        <p>Una mesa técnica integrada por el organismo coordinador, el regulador sectorial
+        que corresponda según el caso, y un panel independiente de expertos. La transparencia
+        de criterios y resultados es condición esencial.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto dura un piloto?</summary>
+        <p>Habitualmente entre 6 y 24 meses, con hitos intermedios de evaluación. El plazo
+        exacto se define caso a caso según la complejidad del proyecto.</p>
+      </details>
+
+      <details>
+        <summary>¿Necesita una ley nueva o se puede partir antes?</summary>
+        <p>Existen experiencias internacionales que muestran que se puede iniciar con
+        instrumentos administrativos sectoriales (resoluciones, convenios) y luego consolidar
+        en una ley marco. Lo importante es no esperar a tener todo perfecto para empezar a aprender.</p>
+      </details>
+
+      <details>
+        <summary>¿Qué pasa si el piloto fracasa?</summary>
+        <p>El "fracaso" también es aprendizaje. Un piloto que demuestra que una solución
+        no funciona en condiciones reales evita gastos mayores y errores regulatorios futuros.
+        Por diseño, los pilotos incluyen mecanismos de salida y compensación a usuarios.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo se garantiza que no haya capturas o privilegios?</summary>
+        <p>Convocatorias abiertas, criterios públicos, comités con participación independiente,
+        publicación íntegra de resultados y rendición de cuentas periódica al Congreso o
+        a la Contraloría según el modelo institucional que se adopte.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA FINAL ============================ -->
+<section class="cta-final" id="contacto">
+  <div class="container">
+    <h2>Sumémonos al diálogo.</h2>
+    <p style="max-width:55ch;">
+      Esta es una propuesta abierta. Si representas a una autoridad pública, una empresa
+      o una institución interesada en explorar el sandbox regulatorio chileno, escríbenos.
+    </p>
+    <a class="btn btn-primary" href="mailto:[CORREO-DE-CONTACTO]?subject=Interés%20en%20Sandbox%20Regulatorio%20Chile">
+      Escribir al equipo →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h5>Sandbox Regulatorio Chile</h5>
+        <p style="color:rgba(255,255,255,.7); max-width:42ch;">
+          Propuesta abierta para crear el primer ambiente regulatorio experimental
+          de Chile. Documento vivo, en construcción colaborativa.
+        </p>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="#que-es">Qué es</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#faq">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:[CORREO-DE-CONTACTO]">[CORREO-DE-CONTACTO]</a></li>
+          <li>Santiago, Chile</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 — Iniciativa ciudadana e institucional. Versión propuesta.</span>
+      <span>Inspirado en buenas prácticas internacionales (Sandbox.Rio, FCA, MAS).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   JS MÍNIMO Y JUSTIFICADO
+   - Toggle menú móvil con ARIA correcto
+   - Reveal on scroll con IntersectionObserver
+   ========================================================= */
+(function () {
+  // 1. Menú móvil
+  const toggle = document.querySelector('.menu-toggle');
+  const list = document.getElementById('nav-list');
+  if (toggle && list) {
+    toggle.addEventListener('click', () => {
+      const open = list.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    });
+    // Cerrar al hacer click en un enlace (UX móvil)
+    list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      list.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  // 2. Reveal on scroll. Respeta prefers-reduced-motion.
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reveals = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
